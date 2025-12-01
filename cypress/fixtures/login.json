@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "user": {
+    "email": "test@test.com",
+    "name": "Test User"
+  },
+  "accessToken": "Bearer mockAccessToken12345",
+  "refreshToken": "mockRefreshToken67890"
+  }

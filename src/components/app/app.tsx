@@ -177,7 +177,11 @@ const App = () => {
           <Route
             path='/ingredients/:id'
             element={
-              <Modal title='Ингредиенты' onClose={handleCloseModal}>
+              <Modal
+                title='Ингредиенты'
+                data-testid='ingredient-modal' // для e2e-тестов модальное окно ингредиента
+                onClose={handleCloseModal}
+              >
                 <IngredientDetails />
               </Modal>
             }

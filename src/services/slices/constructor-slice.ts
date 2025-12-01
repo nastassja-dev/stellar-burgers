@@ -40,7 +40,7 @@ export const constructorSlice = createSlice({
       );
     },
 
-    // Переместить ингредиент в списке (drag & drop by indices)
+    // Переместить ингредиент в списке ( & drop by indices)
     moveIngredient(
       state,
       action: PayloadAction<{ fromIndex: number; toIndex: number }>
