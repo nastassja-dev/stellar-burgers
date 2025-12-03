@@ -1,4 +1,4 @@
-import ordersReducer, { clearOrder } from './order-slice';
+import ordersReducer, { clearOrder, initialState } from './order-slice';
 import {
   fetchFeedThunk,
   fetchOrderByNumberThunk,
@@ -7,16 +7,6 @@ import {
 } from '../thunks/order-thunks';
 
 describe('ordersSlice reducer', () => {
-  const initialState = {
-    feed: [],
-    userOrders: [],
-    currentOrder: undefined,
-    isLoading: false,
-    error: null,
-    total: 0,
-    totalToday: 0
-  };
-
   it('должен вернуть initialState по умолчанию', () => {
     expect(ordersReducer(undefined, { type: '' })).toEqual(initialState);
   });

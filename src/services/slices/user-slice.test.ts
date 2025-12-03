@@ -1,5 +1,5 @@
-//src/services/slices/user-slice.test.ts
 import userReducer, {
+  initialStateUser as initialState,
   setUser,
   selectUser,
   selectUserLoading,
@@ -15,15 +15,13 @@ import {
   setIsAuthChecked as setIsAuthCheckedAction
 } from '../thunks/user-thunks';
 
-describe('userSlice reducer', () => {
-  const initialState = {
-    user: null,
-    isAuthChecked: false,
-    loading: false,
-    error: null
-  };
+// Ключи состояния
+const FIELD_USER = 'user';
+const FIELD_AUTH = 'isAuthChecked';
+const FIELD_LOADING = 'loading';
 
-  it('должен вернуть initialState по умолчанию', () => {
+describe('userSlice reducer', () => {
+  it('возвращает initialState по умолчанию', () => {
     expect(userReducer(undefined, { type: '' })).toEqual(initialState);
   });
 
@@ -32,10 +30,9 @@ describe('userSlice reducer', () => {
   // -------------------------
   it('setUser устанавливает user', () => {
     const user = { email: 'test@mail.com', name: 'Test' };
-
     const next = userReducer(initialState, setUser(user));
 
-    expect(next.user).toEqual(user);
+    expect(next[FIELD_USER]).toEqual(user);
   });
 
   // -------------------------
@@ -43,8 +40,7 @@ describe('userSlice reducer', () => {
   // -------------------------
   it('setIsAuthChecked выставляет isAuthChecked', () => {
     const next = userReducer(initialState, setIsAuthCheckedAction(true));
-
-    expect(next.isAuthChecked).toBe(true);
+    expect(next[FIELD_AUTH]).toBe(true);
   });
 
   // -------------------------
@@ -55,7 +51,7 @@ describe('userSlice reducer', () => {
       initialState,
       registerUserThunk.pending('reqId', {} as any)
     );
-    expect(next.loading).toBe(true);
+    expect(next[FIELD_LOADING]).toBe(true);
   });
 
   it('registerUserThunk.fulfilled → user сохраняется', () => {
@@ -66,8 +62,18 @@ describe('userSlice reducer', () => {
       registerUserThunk.fulfilled(payload as any, 'reqId', {} as any)
     );
 
-    expect(next.user).toEqual(payload.user);
-    expect(next.isAuthChecked).toBe(true);
+    expect(next[FIELD_USER]).toEqual(payload.user);
+    expect(next[FIELD_AUTH]).toBe(true);
+  });
+
+  it('registerUserThunk.rejected → error записан', () => {
+    const next = userReducer(
+      initialState,
+      registerUserThunk.rejected('Ошибка' as any, 'reqId', {} as any, 'Ошибка')
+    );
+
+    expect(next.error).toBe('Ошибка');
+    expect(next.loading).toBe(false);
   });
 
   // -------------------------
@@ -81,7 +87,17 @@ describe('userSlice reducer', () => {
       loginUserThunk.fulfilled(payload as any, 'reqId', {} as any)
     );
 
-    expect(next.user).toEqual(payload.user);
+    expect(next[FIELD_USER]).toEqual(payload.user);
+  });
+
+  it('loginUserThunk.rejected → error записан', () => {
+    const next = userReducer(
+      initialState,
+      loginUserThunk.rejected('Ошибка' as any, 'reqId', {} as any, 'Ошибка')
+    );
+
+    expect(next.error).toBe('Ошибка');
+    expect(next.loading).toBe(false);
   });
 
   // -------------------------
@@ -95,8 +111,8 @@ describe('userSlice reducer', () => {
       fetchUserThunk.fulfilled(payload as any, 'reqId', undefined)
     );
 
-    expect(next.user).toEqual(payload.user);
-    expect(next.isAuthChecked).toBe(true);
+    expect(next[FIELD_USER]).toEqual(payload.user);
+    expect(next[FIELD_AUTH]).toBe(true);
   });
 
   it('fetchUserThunk.rejected → user = null, authChecked = true', () => {
@@ -105,8 +121,8 @@ describe('userSlice reducer', () => {
       fetchUserThunk.rejected(null as any, 'reqId', undefined)
     );
 
-    expect(next.user).toBeNull();
-    expect(next.isAuthChecked).toBe(true);
+    expect(next[FIELD_USER]).toBeNull();
+    expect(next[FIELD_AUTH]).toBe(true);
   });
 
   // -------------------------
@@ -120,7 +136,17 @@ describe('userSlice reducer', () => {
       updateUserThunk.fulfilled(payload as any, 'reqId', {} as any)
     );
 
-    expect(next.user).toEqual(payload.user);
+    expect(next[FIELD_USER]).toEqual(payload.user);
+  });
+
+  it('updateUserThunk.rejected → error записан', () => {
+    const next = userReducer(
+      initialState,
+      updateUserThunk.rejected('Ошибка' as any, 'reqId', {} as any, 'Ошибка')
+    );
+
+    expect(next.error).toBe('Ошибка');
+    expect(next.loading).toBe(false);
   });
 
   // -------------------------
@@ -134,6 +160,16 @@ describe('userSlice reducer', () => {
       logoutUserThunk.fulfilled(undefined, 'reqId', undefined)
     );
 
-    expect(next.user).toBeNull();
+    expect(next[FIELD_USER]).toBeNull();
+  });
+
+  it('logoutUserThunk.rejected → error записан', () => {
+    const next = userReducer(
+      initialState,
+      logoutUserThunk.rejected('Ошибка' as any, 'reqId', undefined, 'Ошибка')
+    );
+
+    expect(next.error).toBe('Ошибка');
+    expect(next.loading).toBe(false);
   });
 });

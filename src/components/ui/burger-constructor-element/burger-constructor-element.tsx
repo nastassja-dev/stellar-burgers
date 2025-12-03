@@ -14,7 +14,11 @@ export const BurgerConstructorElementUI: FC<BurgerConstructorElementUIProps> =
       handleMoveDown,
       handleClose
     }) => (
-      <li className={`${styles.element} mb-4 mr-2`} data-id={ingredient.id}>
+      <li
+        className={`${styles.element} mb-4 mr-2`}
+        data-testid='constructor-ingredient' // for e2e tests
+        data-id={ingredient.id}
+      >
         <MoveButton
           handleMoveDown={handleMoveDown}
           handleMoveUp={handleMoveUp}

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1764597224330" clover="3.2.0">
-  <project timestamp="1764597224330" name="All files">
-    <metrics statements="4113" coveredstatements="565" conditionals="184" coveredconditionals="35" methods="189" coveredmethods="14" elements="4486" coveredelements="614" complexity="0" loc="4113" ncloc="4113" packages="60" files="160" classes="160"/>
+<coverage generated="1764753491034" clover="3.2.0">
+  <project timestamp="1764753491034" name="All files">
+    <metrics statements="4127" coveredstatements="573" conditionals="188" coveredconditionals="39" methods="189" coveredmethods="14" elements="4504" coveredelements="626" complexity="0" loc="4127" ncloc="4127" packages="60" files="160" classes="160"/>
     <package name="src">
       <metrics statements="23" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
       <file name="index.tsx" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/index.tsx">
@@ -1286,9 +1286,9 @@
       </file>
     </package>
     <package name="src.components.ui.burger-constructor-element">
-      <metrics statements="45" coveredstatements="0" conditionals="3" coveredconditionals="0" methods="3" coveredmethods="0"/>
+      <metrics statements="49" coveredstatements="0" conditionals="3" coveredconditionals="0" methods="3" coveredmethods="0"/>
       <file name="burger-constructor-element.tsx" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/components/ui/burger-constructor-element/burger-constructor-element.tsx">
-        <metrics statements="34" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <metrics statements="38" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
         <line num="1" count="0" type="cond" truecount="0" falsecount="1"/>
         <line num="2" count="0" type="stmt"/>
         <line num="3" count="0" type="stmt"/>
@@ -1323,6 +1323,10 @@
         <line num="32" count="0" type="stmt"/>
         <line num="33" count="0" type="stmt"/>
         <line num="34" count="0" type="stmt"/>
+        <line num="35" count="0" type="stmt"/>
+        <line num="36" count="0" type="stmt"/>
+        <line num="37" count="0" type="stmt"/>
+        <line num="38" count="0" type="stmt"/>
       </file>
       <file name="index.ts" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/components/ui/burger-constructor-element/index.ts">
         <metrics statements="1" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
@@ -1592,13 +1596,13 @@
       </file>
     </package>
     <package name="src.components.ui.ingredient-details">
-      <metrics statements="45" coveredstatements="0" conditionals="3" coveredconditionals="0" methods="3" coveredmethods="0"/>
+      <metrics statements="55" coveredstatements="0" conditionals="3" coveredconditionals="0" methods="3" coveredmethods="0"/>
       <file name="index.ts" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/components/ui/ingredient-details/index.ts">
         <metrics statements="1" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
         <line num="1" count="0" type="cond" truecount="0" falsecount="1"/>
       </file>
       <file name="ingredient-details.tsx" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/components/ui/ingredient-details/ingredient-details.tsx">
-        <metrics statements="39" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <metrics statements="49" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
         <line num="1" count="0" type="cond" truecount="0" falsecount="1"/>
         <line num="2" count="0" type="stmt"/>
         <line num="3" count="0" type="stmt"/>
@@ -1638,6 +1642,16 @@
         <line num="37" count="0" type="stmt"/>
         <line num="38" count="0" type="stmt"/>
         <line num="39" count="0" type="stmt"/>
+        <line num="40" count="0" type="stmt"/>
+        <line num="41" count="0" type="stmt"/>
+        <line num="42" count="0" type="stmt"/>
+        <line num="43" count="0" type="stmt"/>
+        <line num="44" count="0" type="stmt"/>
+        <line num="45" count="0" type="stmt"/>
+        <line num="46" count="0" type="stmt"/>
+        <line num="47" count="0" type="stmt"/>
+        <line num="48" count="0" type="stmt"/>
+        <line num="49" count="0" type="stmt"/>
       </file>
       <file name="type.ts" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/components/ui/ingredient-details/type.ts">
         <metrics statements="5" coveredstatements="0" conditionals="1" coveredconditionals="0" methods="1" coveredmethods="0"/>
@@ -3274,7 +3288,7 @@
       </file>
     </package>
     <package name="src.services.slices">
-      <metrics statements="390" coveredstatements="351" conditionals="36" coveredconditionals="35" methods="23" coveredmethods="14"/>
+      <metrics statements="390" coveredstatements="359" conditionals="40" coveredconditionals="39" methods="23" coveredmethods="14"/>
       <file name="constructor-slice.ts" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/services/slices/constructor-slice.ts">
         <metrics statements="82" coveredstatements="76" conditionals="9" coveredconditionals="8" methods="6" coveredmethods="5"/>
         <line num="1" count="1" type="stmt"/>
@@ -3540,7 +3554,7 @@
         <line num="102" count="1" type="stmt"/>
       </file>
       <file name="user-slice.ts" path="/Users/nastyakam/Downloads/dev/stellar-burgers/src/services/slices/user-slice.ts">
-        <metrics statements="138" coveredstatements="122" conditionals="10" coveredconditionals="10" methods="6" coveredmethods="2"/>
+        <metrics statements="138" coveredstatements="130" conditionals="14" coveredconditionals="14" methods="6" coveredmethods="2"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
         <line num="3" count="1" type="stmt"/>
@@ -3595,9 +3609,9 @@
         <line num="52" count="1" type="stmt"/>
         <line num="53" count="1" type="stmt"/>
         <line num="54" count="2" type="stmt"/>
-        <line num="55" count="2" type="stmt"/>
-        <line num="56" count="0" type="stmt"/>
-        <line num="57" count="0" type="stmt"/>
+        <line num="55" count="2" type="cond" truecount="1" falsecount="0"/>
+        <line num="56" count="1" type="stmt"/>
+        <line num="57" count="1" type="stmt"/>
         <line num="58" count="2" type="stmt"/>
         <line num="59" count="2" type="stmt"/>
         <line num="60" count="2" type="stmt"/>
@@ -3610,9 +3624,9 @@
         <line num="67" count="1" type="stmt"/>
         <line num="68" count="1" type="stmt"/>
         <line num="69" count="2" type="stmt"/>
-        <line num="70" count="2" type="stmt"/>
-        <line num="71" count="0" type="stmt"/>
-        <line num="72" count="0" type="stmt"/>
+        <line num="70" count="2" type="cond" truecount="1" falsecount="0"/>
+        <line num="71" count="1" type="stmt"/>
+        <line num="72" count="1" type="stmt"/>
         <line num="73" count="2" type="stmt"/>
         <line num="74" count="2" type="stmt"/>
         <line num="75" count="2" type="stmt"/>
@@ -3643,9 +3657,9 @@
         <line num="100" count="1" type="stmt"/>
         <line num="101" count="1" type="stmt"/>
         <line num="102" count="2" type="stmt"/>
-        <line num="103" count="2" type="stmt"/>
-        <line num="104" count="0" type="stmt"/>
-        <line num="105" count="0" type="stmt"/>
+        <line num="103" count="2" type="cond" truecount="1" falsecount="0"/>
+        <line num="104" count="1" type="stmt"/>
+        <line num="105" count="1" type="stmt"/>
         <line num="106" count="2" type="stmt"/>
         <line num="107" count="2" type="stmt"/>
         <line num="108" count="2" type="stmt"/>
@@ -3657,9 +3671,9 @@
         <line num="114" count="1" type="stmt"/>
         <line num="115" count="1" type="stmt"/>
         <line num="116" count="2" type="stmt"/>
-        <line num="117" count="2" type="stmt"/>
-        <line num="118" count="0" type="stmt"/>
-        <line num="119" count="0" type="stmt"/>
+        <line num="117" count="2" type="cond" truecount="1" falsecount="0"/>
+        <line num="118" count="1" type="stmt"/>
+        <line num="119" count="1" type="stmt"/>
         <line num="120" count="2" type="stmt"/>
         <line num="121" count="1" type="stmt"/>
         <line num="122" count="1" type="stmt"/>
