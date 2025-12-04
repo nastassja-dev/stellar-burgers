@@ -2,12 +2,7 @@ import { FC, useMemo } from 'react';
 import { TConstructorIngredient } from '@utils-types';
 import { BurgerConstructorUI } from '@ui';
 import { useAppDispatch, useAppSelector } from '../../services/store';
-import {
-  clearConstructor,
-  clearOrder,
-  selectConstructor,
-  selectUser
-} from '@slices';
+import { clearOrder, selectConstructor, selectUser } from '@slices';
 import { createOrderThunk } from '@thunks';
 import { useLocation, useNavigate } from 'react-router-dom';
 

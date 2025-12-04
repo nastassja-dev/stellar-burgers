@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 
 import { BurgerIngredientUI } from '@ui';
 import { TBurgerIngredientProps } from './type';
-import { useAppSelector, useAppDispatch } from '../../services/store';
-import { addIngredient, selectConstructor } from '@slices';
+import { useAppDispatch } from '../../services/store';
+import { addIngredient } from '@slices';
 
 export const BurgerIngredient: FC<TBurgerIngredientProps> = memo(
   ({ ingredient, count }) => {

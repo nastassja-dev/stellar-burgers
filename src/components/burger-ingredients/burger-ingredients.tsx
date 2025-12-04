@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, FC } from 'react';
 import { useAppDispatch, useAppSelector } from '../../services/store';
-import { fetchIngredients } from '@thunks';
 import {
   selectIngredients,
   selectIngredientsLoading,

@@ -18,7 +18,7 @@ export interface UserState {
 }
 
 // State initial
-export const initialState: UserState = {
+export const initialStateUser: UserState = {
   user: null,
   isAuthChecked: false,
   loading: false,
@@ -28,7 +28,7 @@ export const initialState: UserState = {
 // Slice
 export const userSlice = createSlice({
   name: 'user',
-  initialState,
+  initialState: initialStateUser,
   reducers: {
     // ручная установка user (например, после refresh)
     setUser: (state, action) => {
