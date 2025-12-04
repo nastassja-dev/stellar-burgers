@@ -12,6 +12,8 @@ const initialState: ConstructorState = {
   ingredients: []
 };
 
+export const initialStateConstructor = initialState;
+
 export const constructorSlice = createSlice({
   name: 'constructor',
   initialState,
