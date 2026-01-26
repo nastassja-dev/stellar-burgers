@@ -1,556 +1,89 @@
-# Проектная работа 11-го спринта
+# Stellar Burger
 
-[Макет](<https://www.figma.com/file/vIywAvqfkOIRWGOkfOnReY/React-Fullstack_-Проектные-задачи-(3-месяца)_external_link?type=design&node-id=0-1&mode=design>)
+SPA-приложение для заказа бургеров с конструктором, авторизацией пользователей и обновлением заказов в реальном времени. Проект реализован на React с глобальным состоянием через Redux Toolkit, маршрутизацией и интеграцией с API.
 
-[Чеклист](https://www.notion.so/praktikum/0527c10b723d4873aa75686bad54b32e?pvs=4)
+## Цели проекта
+- Реализовать SPA с клиентским роутингом и защищёнными маршрутами
+- Настроить глобальное состояние приложения с помощью Redux Toolkit
+- Подключить асинхронные запросы к API и хранение данных в store
+- Реализовать авторизацию и защиту пользовательских данных
+- Отработать работу с модальными окнами и динамическими маршрутами
+- Реализовать обновление заказов в реальном времени
 
-## Этапы работы:
+## Используемые технологии
 
-1. Разверните проект и ознакомьтесь с кодом. Все необходимые вам компоненты уже созданы и лежат в папке `src/components`
+| Категория | Решение |
+|---------|--------|
+| Язык | TypeScript |
+| UI | React |
+| Состояние | Redux Toolkit |
+| Асинхронность | Redux Thunk |
+| Роутинг | React Router |
+| Работа с API | REST API |
+| Реальное время | WebSocket |
+| Архитектура | SPA |
+| Сборка | Webpack |
+| Контроль версий | Git |
 
-2. Настройте роутинг.
+## Ключевые реализации
 
-3. Напишите функционал запросов данных с сервера, используя `Redux` и глобальный `store`. Сами "ручки" уже прописаны и лежат в `utils/burger-api.ts`
+### Роутинг
+- Публичные и защищённые маршруты
+- Вложенные и динамические маршруты:
+  - `/ingredients/:id`
+  - `/feed/:number`
+  - `/profile/orders/:number`
+- Сохранение активного состояния навигации на вложенных маршрутах
+- Поддержка прямого перехода по URL (страница вместо модального окна)
 
-4. Настройте авторизацию и создайте защищённые роуты.
+### Глобальное состояние
+- Единый `store` и `RootReducer`
+- Разделение состояния на слайсы
+- Асинхронные запросы через `createAsyncThunk`
+- Хранение данных, полученных из API, в Redux
+- Использование селекторов для получения данных в компонентах
+- Состояния загрузки для улучшения UX
 
-## Важно:
+### Авторизация
+- Регистрация и логин пользователя
+- Защищённые маршруты для профиля и истории заказов
+- Перенаправление на страницу авторизации при попытке оформить заказ
+- Редактирование профиля с возможностью отмены изменений
 
-Для корректной работы запросов к серверу необходимо добавить переменную BURGER_API_URL в окружение. Сама ссылка находится в файле `.env.example`.
+### Заказы
+- Лента заказов (`/feed`) доступна всем пользователям
+- История заказов (`/profile/orders`) доступна только авторизованным
+- Обновление заказов в реальном времени
+- Подсчёт стоимости заказа на основе ингредиентов
+- Отображение статусов заказов:
+  - «Отменён»
+  - «Готовится»
+  - «Выполнен»
 
-npm start — запуск
+### Модальные окна
+- Универсальный механизм модальных окон
+- Закрытие по клику на оверлей и по клавише `Esc`
+- Использование одних и тех же компонентов для модального окна и отдельной страницы
+- Открытие модалок с синхронизацией URL
 
+## Структура проекта
 
-# Древо src приложения
+| Путь | Назначение |
+|----|-----------|
+| `src/pages` | Страницы приложения |
+| `src/components` | UI-компоненты |
+| `src/services` | Redux store, слайсы, thunks |
+| `src/utils` | Работа с API |
+| `src/hooks` | Кастомные хуки |
+| `src/types` | Типизация |
+| `src/app.tsx` | Конфигурация роутинга |
+| `src/index.tsx` | Точка входа |
 
-src
-├── components
-│   ├── app
-│   │   ├── app.module.css
-│   │   └── app.tsx
-│   ├── app-header
-│   │   ├── app-header.tsx
-│   │   └── index.ts
-│   ├── burger-constructor
-│   │   ├── burger-constructor.tsx
-│   │   └── index.ts
-│   ├── burger-constructor-element
-│   │   ├── burger-constructor-element.tsx
-│   │   ├── index.ts
-│   │   └── type.ts
-│   ├── burger-ingredient
-│   │   ├── burger-ingredient.tsx
-│   │   ├── index.ts
-│   │   └── type.ts
-│   ├── burger-ingredients
-│   │   ├── burger-ingredients.tsx
-│   │   └── index.ts
-│   ├── feed-info
-│   │   ├── feed-info.tsx
-│   │   └── index.ts
-│   ├── index.ts
-│   ├── ingredient-details
-│   │   ├── index.ts
-│   │   └── ingredient-details.tsx
-│   ├── ingredients-category
-│   │   ├── index.ts
-│   │   ├── ingredients-category.tsx
-│   │   └── type.ts
-│   ├── modal
-│   │   ├── index.ts
-│   │   ├── modal.tsx
-│   │   └── type.ts
-│   ├── order-card
-│   │   ├── index.ts
-│   │   ├── order-card.tsx
-│   │   └── type.ts
-│   ├── order-info
-│   │   ├── index.ts
-│   │   └── order-info.tsx
-│   ├── order-status
-│   │   ├── index.ts
-│   │   ├── order-status.tsx
-│   │   └── type.ts
-│   ├── orders-list
-│   │   ├── index.ts
-│   │   ├── orders-list.tsx
-│   │   └── type.ts
-│   ├── profile-menu
-│   │   ├── index.ts
-│   │   └── profile-menu.tsx
-│   ├── protected-route
-│   │   └── index.tsx
-│   └── ui
-│       ├── app-header
-│       │   ├── app-header.module.css
-│       │   ├── app-header.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-constructor
-│       │   ├── burger-constructor.module.css
-│       │   ├── burger-constructor.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-constructor-element
-│       │   ├── burger-constructor-element.module.css
-│       │   ├── burger-constructor-element.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-ingredient
-│       │   ├── burger-ingredient.module.css
-│       │   ├── burger-ingredient.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-ingredients
-│       │   ├── burger-ingredients.module.css
-│       │   ├── burger-ingredients.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── feed-info
-│       │   ├── feed-info.module.css
-│       │   ├── feed-info.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── index.ts
-│       ├── ingredient-details
-│       │   ├── index.ts
-│       │   ├── ingredient-details.module.css
-│       │   ├── ingredient-details.tsx
-│       │   └── type.ts
-│       ├── ingredients-category
-│       │   ├── index.ts
-│       │   ├── ingredients-category.module.css
-│       │   ├── ingredients-category.tsx
-│       │   └── type.ts
-│       ├── modal
-│       │   ├── index.ts
-│       │   ├── modal.module.css
-│       │   ├── modal.tsx
-│       │   └── type.ts
-│       ├── modal-overlay
-│       │   ├── index.ts
-│       │   ├── modal-overlay.module.css
-│       │   └── modal-overlay.tsx
-│       ├── order-card
-│       │   ├── index.ts
-│       │   ├── order-card.module.css
-│       │   ├── order-card.tsx
-│       │   └── type.ts
-│       ├── order-details
-│       │   ├── index.ts
-│       │   ├── order-details.module.css
-│       │   ├── order-details.tsx
-│       │   └── type.ts
-│       ├── order-info
-│       │   ├── index.ts
-│       │   ├── order-info.module.css
-│       │   ├── order-info.tsx
-│       │   └── type.ts
-│       ├── order-status
-│       │   ├── index.ts
-│       │   ├── order-status.tsx
-│       │   └── type.ts
-│       ├── orders-list
-│       │   ├── index.ts
-│       │   ├── orders-list.module.css
-│       │   ├── orders-list.tsx
-│       │   └── type.ts
-│       ├── pages
-│       │   ├── common-type.ts
-│       │   ├── common.module.css
-│       │   ├── constructor-page
-│       │   │   ├── constructor-page.module.css
-│       │   │   ├── constructor-page.tsx
-│       │   │   ├── index.ts
-│       │   │   └── type.ts
-│       │   ├── feed
-│       │   │   ├── feed.module.css
-│       │   │   ├── feed.tsx
-│       │   │   ├── index.ts
-│       │   │   └── type.ts
-│       │   ├── forgot-password
-│       │   │   ├── forgot-password.tsx
-│       │   │   └── index.ts
-│       │   ├── index.ts
-│       │   ├── login
-│       │   │   ├── index.ts
-│       │   │   ├── login.tsx
-│       │   │   └── type.ts
-│       │   ├── profile
-│       │   │   ├── index.ts
-│       │   │   ├── profile.module.css
-│       │   │   ├── profile.tsx
-│       │   │   └── type.ts
-│       │   ├── profile-orders
-│       │   │   ├── index.ts
-│       │   │   ├── profile-orders.module.css
-│       │   │   ├── profile-orders.tsx
-│       │   │   └── type.ts
-│       │   ├── register
-│       │   │   ├── index.ts
-│       │   │   ├── register.tsx
-│       │   │   └── type.ts
-│       │   └── reset-password
-│       │       ├── index.ts
-│       │       ├── reset-password.tsx
-│       │       └── type.ts
-│       ├── preloader
-│       │   ├── index.ts
-│       │   ├── preloader.module.css
-│       │   └── preloader.tsx
-│       └── profile-menu
-│           ├── index.ts
-│           ├── profile-menu.module.css
-│           ├── profile-menu.tsx
-│           └── type.ts
-├── images
-│   └── done.svg
-├── index.css
-├── index.tsx
-├── pages
-│   ├── constructor-page
-│   │   ├── constructor-page.module.css
-│   │   ├── constructor-page.tsx
-│   │   └── index.ts
-│   ├── feed
-│   │   ├── feed.tsx
-│   │   └── index.ts
-│   ├── forgot-password
-│   │   ├── forgot-password.tsx
-│   │   └── index.ts
-│   ├── index.ts
-│   ├── login
-│   │   ├── index.ts
-│   │   └── login.tsx
-│   ├── not-fount-404
-│   │   ├── index.ts
-│   │   └── not-fount-404.tsx
-│   ├── profile
-│   │   ├── index.ts
-│   │   └── profile.tsx
-│   ├── profile-orders
-│   │   ├── index.ts
-│   │   └── profile-orders.tsx
-│   ├── register
-│   │   ├── index.ts
-│   │   └── register.tsx
-│   └── reset-password
-│       ├── index.ts
-│       └── reset-password.tsx
-├── services
-│   ├── index.ts
-│   ├── reducers.ts
-│   ├── slices
-│   │   ├── constructor-slice.ts
-│   │   ├── index.ts
-│   │   ├── ingredients-slice.ts
-│   │   ├── order-slice.ts
-│   │   └── user-slice.ts
-│   ├── store.ts
-│   └── thunks
-│       ├── index.ts
-│       ├── ingredients-thunks.ts
-│       ├── order-thunks.ts
-│       └── user-thunks.ts
-├── stories
-│   ├── assets
-│   │   ├── accessibility.png
-│   │   ├── accessibility.svg
-│   │   ├── addon-library.png
-│   │   ├── assets.png
-│   │   ├── avif-test-image.avif
-│   │   ├── context.png
-│   │   ├── discord.svg
-│   │   ├── docs.png
-│   │   ├── figma-plugin.png
-│   │   ├── github.svg
-│   │   ├── share.png
-│   │   ├── styling.png
-│   │   ├── testing.png
-│   │   ├── theming.png
-│   │   ├── tutorials.svg
-│   │   └── youtube.svg
-│   ├── BurgerConstructor.stories.ts
-│   ├── BurgerConstructorElement.stories.ts
-│   ├── BurgerIngredient.stories.tsx
-│   ├── Configure.mdx
-│   ├── FeedInfo.stories.ts
-│   ├── Header.stories.ts
-│   ├── IngredientDetails.stories.ts
-│   ├── OrderCard.stories.ts
-│   ├── OrderDetails.stories.tsx
-│   ├── OrderInfo.stories.ts
-│   ├── OrderStatus.stories.tsx
-│   ├── Preloader.stories.ts
-│   └── ProfileMenu.stories.ts
-├── styles.d.ts
-├── svg.d.ts
-└── utils
-    ├── burger-api.ts
-    ├── cookie.ts
-    └── types.ts.
-├── components
-│   ├── app
-│   │   ├── app.module.css
-│   │   └── app.tsx
-│   ├── app-header
-│   │   ├── app-header.tsx
-│   │   └── index.ts
-│   ├── burger-constructor
-│   │   ├── burger-constructor.tsx
-│   │   └── index.ts
-│   ├── burger-constructor-element
-│   │   ├── burger-constructor-element.tsx
-│   │   ├── index.ts
-│   │   └── type.ts
-│   ├── burger-ingredient
-│   │   ├── burger-ingredient.tsx
-│   │   ├── index.ts
-│   │   └── type.ts
-│   ├── burger-ingredients
-│   │   ├── burger-ingredients.tsx
-│   │   └── index.ts
-│   ├── feed-info
-│   │   ├── feed-info.tsx
-│   │   └── index.ts
-│   ├── index.ts
-│   ├── ingredient-details
-│   │   ├── index.ts
-│   │   └── ingredient-details.tsx
-│   ├── ingredients-category
-│   │   ├── index.ts
-│   │   ├── ingredients-category.tsx
-│   │   └── type.ts
-│   ├── modal
-│   │   ├── index.ts
-│   │   ├── modal.tsx
-│   │   └── type.ts
-│   ├── order-card
-│   │   ├── index.ts
-│   │   ├── order-card.tsx
-│   │   └── type.ts
-│   ├── order-info
-│   │   ├── index.ts
-│   │   └── order-info.tsx
-│   ├── order-status
-│   │   ├── index.ts
-│   │   ├── order-status.tsx
-│   │   └── type.ts
-│   ├── orders-list
-│   │   ├── index.ts
-│   │   ├── orders-list.tsx
-│   │   └── type.ts
-│   ├── profile-menu
-│   │   ├── index.ts
-│   │   └── profile-menu.tsx
-│   ├── protected-route
-│   │   └── index.tsx
-│   └── ui
-│       ├── app-header
-│       │   ├── app-header.module.css
-│       │   ├── app-header.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-constructor
-│       │   ├── burger-constructor.module.css
-│       │   ├── burger-constructor.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-constructor-element
-│       │   ├── burger-constructor-element.module.css
-│       │   ├── burger-constructor-element.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-ingredient
-│       │   ├── burger-ingredient.module.css
-│       │   ├── burger-ingredient.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── burger-ingredients
-│       │   ├── burger-ingredients.module.css
-│       │   ├── burger-ingredients.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── feed-info
-│       │   ├── feed-info.module.css
-│       │   ├── feed-info.tsx
-│       │   ├── index.ts
-│       │   └── type.ts
-│       ├── index.ts
-│       ├── ingredient-details
-│       │   ├── index.ts
-│       │   ├── ingredient-details.module.css
-│       │   ├── ingredient-details.tsx
-│       │   └── type.ts
-│       ├── ingredients-category
-│       │   ├── index.ts
-│       │   ├── ingredients-category.module.css
-│       │   ├── ingredients-category.tsx
-│       │   └── type.ts
-│       ├── modal
-│       │   ├── index.ts
-│       │   ├── modal.module.css
-│       │   ├── modal.tsx
-│       │   └── type.ts
-│       ├── modal-overlay
-│       │   ├── index.ts
-│       │   ├── modal-overlay.module.css
-│       │   └── modal-overlay.tsx
-│       ├── order-card
-│       │   ├── index.ts
-│       │   ├── order-card.module.css
-│       │   ├── order-card.tsx
-│       │   └── type.ts
-│       ├── order-details
-│       │   ├── index.ts
-│       │   ├── order-details.module.css
-│       │   ├── order-details.tsx
-│       │   └── type.ts
-│       ├── order-info
-│       │   ├── index.ts
-│       │   ├── order-info.module.css
-│       │   ├── order-info.tsx
-│       │   └── type.ts
-│       ├── order-status
-│       │   ├── index.ts
-│       │   ├── order-status.tsx
-│       │   └── type.ts
-│       ├── orders-list
-│       │   ├── index.ts
-│       │   ├── orders-list.module.css
-│       │   ├── orders-list.tsx
-│       │   └── type.ts
-│       ├── pages
-│       │   ├── common-type.ts
-│       │   ├── common.module.css
-│       │   ├── constructor-page
-│       │   │   ├── constructor-page.module.css
-│       │   │   ├── constructor-page.tsx
-│       │   │   ├── index.ts
-│       │   │   └── type.ts
-│       │   ├── feed
-│       │   │   ├── feed.module.css
-│       │   │   ├── feed.tsx
-│       │   │   ├── index.ts
-│       │   │   └── type.ts
-│       │   ├── forgot-password
-│       │   │   ├── forgot-password.tsx
-│       │   │   └── index.ts
-│       │   ├── index.ts
-│       │   ├── login
-│       │   │   ├── index.ts
-│       │   │   ├── login.tsx
-│       │   │   └── type.ts
-│       │   ├── profile
-│       │   │   ├── index.ts
-│       │   │   ├── profile.module.css
-│       │   │   ├── profile.tsx
-│       │   │   └── type.ts
-│       │   ├── profile-orders
-│       │   │   ├── index.ts
-│       │   │   ├── profile-orders.module.css
-│       │   │   ├── profile-orders.tsx
-│       │   │   └── type.ts
-│       │   ├── register
-│       │   │   ├── index.ts
-│       │   │   ├── register.tsx
-│       │   │   └── type.ts
-│       │   └── reset-password
-│       │       ├── index.ts
-│       │       ├── reset-password.tsx
-│       │       └── type.ts
-│       ├── preloader
-│       │   ├── index.ts
-│       │   ├── preloader.module.css
-│       │   └── preloader.tsx
-│       └── profile-menu
-│           ├── index.ts
-│           ├── profile-menu.module.css
-│           ├── profile-menu.tsx
-│           └── type.ts
-├── images
-│   └── done.svg
-├── index.css
-├── index.tsx
-├── pages
-│   ├── constructor-page
-│   │   ├── constructor-page.module.css
-│   │   ├── constructor-page.tsx
-│   │   └── index.ts
-│   ├── feed
-│   │   ├── feed.tsx
-│   │   └── index.ts
-│   ├── forgot-password
-│   │   ├── forgot-password.tsx
-│   │   └── index.ts
-│   ├── index.ts
-│   ├── login
-│   │   ├── index.ts
-│   │   └── login.tsx
-│   ├── not-fount-404
-│   │   ├── index.ts
-│   │   └── not-fount-404.tsx
-│   ├── profile
-│   │   ├── index.ts
-│   │   └── profile.tsx
-│   ├── profile-orders
-│   │   ├── index.ts
-│   │   └── profile-orders.tsx
-│   ├── register
-│   │   ├── index.ts
-│   │   └── register.tsx
-│   └── reset-password
-│       ├── index.ts
-│       └── reset-password.tsx
-├── services
-│   ├── index.ts
-│   ├── reducers.ts
-│   ├── slices
-│   │   ├── constructor-slice.ts
-│   │   ├── index.ts
-│   │   ├── ingredients-slice.ts
-│   │   ├── order-slice.ts
-│   │   └── user-slice.ts
-│   ├── store.ts
-│   └── thunks
-│       ├── index.ts
-│       ├── ingredients-thunks.ts
-│       ├── order-thunks.ts
-│       └── user-thunks.ts
-├── stories
-│   ├── assets
-│   │   ├── accessibility.png
-│   │   ├── accessibility.svg
-│   │   ├── addon-library.png
-│   │   ├── assets.png
-│   │   ├── avif-test-image.avif
-│   │   ├── context.png
-│   │   ├── discord.svg
-│   │   ├── docs.png
-│   │   ├── figma-plugin.png
-│   │   ├── github.svg
-│   │   ├── share.png
-│   │   ├── styling.png
-│   │   ├── testing.png
-│   │   ├── theming.png
-│   │   ├── tutorials.svg
-│   │   └── youtube.svg
-│   ├── BurgerConstructor.stories.ts
-│   ├── BurgerConstructorElement.stories.ts
-│   ├── BurgerIngredient.stories.tsx
-│   ├── Configure.mdx
-│   ├── FeedInfo.stories.ts
-│   ├── Header.stories.ts
-│   ├── IngredientDetails.stories.ts
-│   ├── OrderCard.stories.ts
-│   ├── OrderDetails.stories.tsx
-│   ├── OrderInfo.stories.ts
-│   ├── OrderStatus.stories.tsx
-│   ├── Preloader.stories.ts
-│   └── ProfileMenu.stories.ts
-├── styles.d.ts
-├── svg.d.ts
-└── utils
-    ├── burger-api.ts
-    ├── cookie.ts
-    └── types.ts
+## Кратко о результате
+
+**Сделано:** SPA для заказа бургеров с авторизацией, глобальным состоянием и обновлением данных в реальном времени  
+**Измеряется в:** количестве защищённых маршрутов, Redux-слайсов и корректно работающих асинхронных сценариев  
+**Приносит пользу:** демонстрирует уверенную работу с React, Redux и архитектурой сложных клиентских приложений
+
+## Ссылки
+- Репозиторий: https://github.com/nastassja-dev/stellar-burgers
